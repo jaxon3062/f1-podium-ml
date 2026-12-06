@@ -5,6 +5,7 @@ import time
 import fastf1
 import fastf1.exceptions
 import pandas as pd
+import requests
 from fastf1.ergast import Ergast
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -94,8 +95,61 @@ def fp_pace(df):
     return pd.concat(parts, ignore_index=True)
 
 
+def _retry(fn, **kw):
+    for wait in (0, 5, 20, 60, 120, 600, 900, 1200):
+        time.sleep(wait)
+        try:
+            return fn(**kw)
+        # 429 from Jolpica, or FastF1's own 200 calls/h client-side cap -> back off
+        except (fastf1.exceptions.ErgastInvalidRequestError, fastf1.exceptions.RateLimitExceededError):
+            continue
+    raise RuntimeError(f"Jolpica kept refusing {kw}")
+
+
+def _weather(lat, lon, start):
+    """Open-Meteo hourly weather over the 2 race hours (archive lags ~5 days -> forecast API for recent races)."""
+    day = start.strftime("%Y-%m-%d")
+    q = dict(latitude=lat, longitude=lon, start_date=day, end_date=day, timezone="GMT",
+             hourly="temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m")
+    recent = pd.Timestamp.now(tz="UTC") - start < pd.Timedelta(days=7)
+    url = "https://api.open-meteo.com/v1/forecast" if recent else "https://archive-api.open-meteo.com/v1/archive"
+    h = pd.DataFrame(requests.get(url, params=q, timeout=30).json()["hourly"])
+    h = h[pd.to_datetime(h.time).dt.hour.isin([start.hour, start.hour + 1])]
+    return {"air_temp": h.temperature_2m.mean(), "rain_mm": h.precipitation.sum(),
+            "humidity": h.relative_humidity_2m.mean(), "wind": h.wind_speed_10m.mean()}
+
+
+def race_extras(seasons=range(2022, 2027)):
+    """Per driver-race: lap-1 position, pit stops (count, median duration), race-hour weather. Checkpointed."""
+    out = DATA / "extras.parquet"
+    have = pd.read_parquet(out) if out.exists() else pd.DataFrame(columns=["season", "round"])
+    done = set(zip(have.season, have["round"]))
+    parts = [have]
+    for s in seasons:
+        sched = _retry(erg.get_race_schedule, season=s)
+        for ev in sched.itertuples():
+            start = pd.Timestamp(f"{ev.raceDate:%Y-%m-%d} {'13:00:00' if pd.isna(ev.raceTime) else ev.raceTime}"[:19], tz="UTC")
+            if (s, ev.round) in done or start > pd.Timestamp.now(tz="UTC"):
+                continue
+            l1 = _retry(erg.get_lap_times, season=s, round=ev.round, lap_number=1)
+            if not l1.content:  # race not run / not published yet
+                continue
+            d = l1.content[0][["driverId", "position"]].rename(columns={"position": "lap1_pos"})
+            ps = _retry(erg.get_pit_stops, season=s, round=ev.round, limit=100)
+            if ps.content and len(ps.content[0]):
+                p = ps.content[0].assign(dur=lambda x: x.duration.dt.total_seconds())
+                d = d.merge(p.groupby("driverId").agg(stops=("stop", "max"), pit_dur=("dur", "median")).reset_index(),
+                            how="left")
+            d["stops"] = d.get("stops", pd.Series(dtype=float)).fillna(0)
+            parts.append(d.assign(season=s, round=ev.round, **_weather(ev.lat, ev.long, start)))
+            pd.concat(parts, ignore_index=True).to_parquet(out)  # checkpoint
+            print("extras", s, ev.round)
+            time.sleep(1.0)
+    return pd.concat(parts, ignore_index=True)
+
 
 if __name__ == "__main__":
     d = results()
     print(d.groupby("season")["round"].nunique())
     fp_pace(d)
+    race_extras()
