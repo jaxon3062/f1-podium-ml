@@ -1,0 +1,27 @@
+[project]
+name = "f1-ml"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "jaxon3062", email = "jaxon3062.dev@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastf1>=3.10.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+]
+
+[project.scripts]
+f1-ml = "f1_ml:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
