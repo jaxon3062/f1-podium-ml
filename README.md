@@ -65,9 +65,12 @@ uv sync
 uv run python -m f1_ml.data     # download (slow: API rate limits; outputs are committed in data/)
 uv run python -m f1_ml.model    # features, validation, prediction
 uv run python -m f1_ml.report   # writes report.html
+uv run python -m f1_ml.ablation # why the podium is hard: see ABLATION.md
 uv run pytest
 ```
 
 ### What's next
+
+**Why is it hard?** [`ABLATION.md`](ABLATION.md) is an ablation study over 92 races. Even with full hindsight of the race, a model only reaches about 2.3 of 3 podium drivers. Deeper models overfit instead of finding interactions. About a third of misses are retirements and lap-1 chaos. The fixable gap is Sunday race pace, which needs public practice long-run data.
 
 After the race, a study using `data/extras.parquet` found that a **GBM with race-day air temperature** ranks drivers better than the current Ridge model (Spearman 0.73 vs 0.70 over 85 races). It would also have picked Verstappen to win in Abu Dhabi. That model is not wired into `model.py` yet.

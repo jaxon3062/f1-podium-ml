@@ -1,0 +1,935 @@
+{
+ "summary": [
+  {
+   "run": "Base: Ridge, pre-race features",
+   "family": "base",
+   "winner": 0.6086956521739131,
+   "podium_hits": 1.9891304347826086,
+   "exact": 0.09782608695652174,
+   "spearman": 0.6854211163757478,
+   "d_hits_delta": 0.0,
+   "d_hits_lo": 0.0,
+   "d_hits_hi": 0.0,
+   "d_rho_delta": 0.0,
+   "d_rho_lo": 0.0,
+   "d_rho_hi": 0.0
+  },
+  {
+   "run": "Grid order only",
+   "family": "A",
+   "winner": 0.6086956521739131,
+   "podium_hits": 2.0,
+   "exact": 0.09782608695652174,
+   "spearman": 0.6544415257080664,
+   "d_hits_delta": 0.010869565217391304,
+   "d_hits_lo": -0.10896739130434772,
+   "d_hits_hi": 0.13043478260869565,
+   "d_rho_delta": -0.030979590667681398,
+   "d_rho_lo": -0.049375061106107745,
+   "d_rho_hi": -0.013460334168037361
+  },
+  {
+   "run": "- grid & quali gap",
+   "family": "A",
+   "winner": 0.41304347826086957,
+   "podium_hits": 1.5543478260869565,
+   "exact": 0.03260869565217391,
+   "spearman": 0.5972279365514706,
+   "d_hits_delta": -0.43478260869565216,
+   "d_hits_lo": -0.5652173913043478,
+   "d_hits_hi": -0.30434782608695654,
+   "d_rho_delta": -0.09314407009107904,
+   "d_rho_lo": -0.11462546884156097,
+   "d_rho_hi": -0.07284656329328774
+  },
+  {
+   "run": "- driver & team form",
+   "family": "A",
+   "winner": 0.5978260869565217,
+   "podium_hits": 2.0,
+   "exact": 0.08695652173913043,
+   "spearman": 0.6569730736878284,
+   "d_hits_delta": 0.010869565217391304,
+   "d_hits_lo": -0.10896739130434772,
+   "d_hits_hi": 0.13043478260869565,
+   "d_rho_delta": -0.028448042687919305,
+   "d_rho_lo": -0.0453771748928947,
+   "d_rho_hi": -0.011681435232263492
+  },
+  {
+   "run": "- team DNF rate",
+   "family": "A",
+   "winner": 0.6195652173913043,
+   "podium_hits": 1.9891304347826086,
+   "exact": 0.08695652173913043,
+   "spearman": 0.6840574003319003,
+   "d_hits_delta": 0.0,
+   "d_hits_lo": -0.05434782608695652,
+   "d_hits_hi": 0.05434782608695652,
+   "d_rho_delta": -0.0013637160438473702,
+   "d_rho_lo": -0.004986162023894581,
+   "d_rho_hi": 0.002338783782794326
+  },
+  {
+   "run": "- track character",
+   "family": "A",
+   "winner": 0.6086956521739131,
+   "podium_hits": 1.9891304347826086,
+   "exact": 0.09782608695652174,
+   "spearman": 0.6855028424300138,
+   "d_hits_delta": 0.0,
+   "d_hits_lo": 0.0,
+   "d_hits_hi": 0.0,
+   "d_rho_delta": 8.172605426609942e-05,
+   "d_rho_lo": 0.0,
+   "d_rho_hi": 0.00024517816279829826
+  },
+  {
+   "run": "+ weather (forecastable)",
+   "family": "B",
+   "winner": 0.6086956521739131,
+   "podium_hits": 1.9891304347826086,
+   "exact": 0.09782608695652174,
+   "spearman": 0.687653368254801,
+   "d_hits_delta": 0.0,
+   "d_hits_lo": 0.0,
+   "d_hits_hi": 0.0,
+   "d_rho_delta": 0.002232251879053194,
+   "d_rho_lo": 0.0006824900798137299,
+   "d_rho_hi": 0.0041302474264368625
+  },
+  {
+   "run": "+ pit strategy: stops, pit time",
+   "family": "B",
+   "winner": 0.5978260869565217,
+   "podium_hits": 1.9673913043478262,
+   "exact": 0.07608695652173914,
+   "spearman": 0.6876503963982822,
+   "d_hits_delta": -0.021739130434782608,
+   "d_hits_lo": -0.07608695652173914,
+   "d_hits_hi": 0.03260869565217391,
+   "d_rho_delta": 0.00222928002253443,
+   "d_rho_lo": -0.005566795220996283,
+   "d_rho_hi": 0.009574649267092797
+  },
+  {
+   "run": "+ race pace (fastest-lap rank)",
+   "family": "B",
+   "winner": 0.5108695652173914,
+   "podium_hits": 1.9891304347826086,
+   "exact": 0.05434782608695652,
+   "spearman": 0.7289752887976945,
+   "d_hits_delta": 0.0,
+   "d_hits_lo": -0.17391304347826086,
+   "d_hits_hi": 0.16304347826086957,
+   "d_rho_delta": 0.04355417242194677,
+   "d_rho_lo": 0.014751716731681411,
+   "d_rho_hi": 0.07164714501496909
+  },
+  {
+   "run": "+ lap-1 position (start chaos)",
+   "family": "B",
+   "winner": 0.6304347826086957,
+   "podium_hits": 2.1739130434782608,
+   "exact": 0.08695652173913043,
+   "spearman": 0.6990863479372086,
+   "d_hits_delta": 0.18478260869565216,
+   "d_hits_lo": 0.08695652173913043,
+   "d_hits_hi": 0.2826086956521739,
+   "d_rho_delta": 0.013665231561460803,
+   "d_rho_lo": 0.0033393847223317026,
+   "d_rho_hi": 0.023794025470102474
+  },
+  {
+   "run": "+ retirement known (DNF)",
+   "family": "B",
+   "winner": 0.6413043478260869,
+   "podium_hits": 2.119565217391304,
+   "exact": 0.10869565217391304,
+   "spearman": 0.8740436867215297,
+   "d_hits_delta": 0.13043478260869565,
+   "d_hits_lo": 0.05434782608695652,
+   "d_hits_hi": 0.20652173913043478,
+   "d_rho_delta": 0.18862257034578198,
+   "d_rho_lo": 0.15924598885510743,
+   "d_rho_hi": 0.21917703909197292
+  },
+  {
+   "run": "+ weather, with grid x weather interactions",
+   "family": "B",
+   "winner": 0.6195652173913043,
+   "podium_hits": 2.010869565217391,
+   "exact": 0.09782608695652174,
+   "spearman": 0.687448568577312,
+   "d_hits_delta": 0.021739130434782608,
+   "d_hits_lo": 0.0,
+   "d_hits_hi": 0.05434782608695652,
+   "d_rho_delta": 0.0020274522015642357,
+   "d_rho_lo": -0.0012132313512773173,
+   "d_rho_hi": 0.005260407312317576
+  },
+  {
+   "run": "+ all hindsight signals",
+   "family": "B",
+   "winner": 0.6195652173913043,
+   "podium_hits": 2.260869565217391,
+   "exact": 0.16304347826086957,
+   "spearman": 0.8878717458709499,
+   "d_hits_delta": 0.2717391304347826,
+   "d_hits_lo": 0.14130434782608695,
+   "d_hits_hi": 0.41304347826086957,
+   "d_rho_delta": 0.20245062949520215,
+   "d_rho_lo": 0.1698918583406445,
+   "d_rho_hi": 0.2359424314244108
+  },
+  {
+   "run": "Ridge + hand-made interactions",
+   "family": "C",
+   "winner": 0.6195652173913043,
+   "podium_hits": 2.0,
+   "exact": 0.09782608695652174,
+   "spearman": 0.6858702543435405,
+   "d_hits_delta": 0.010869565217391304,
+   "d_hits_lo": 0.0,
+   "d_hits_hi": 0.03260869565217391,
+   "d_rho_delta": 0.0004491379677928318,
+   "d_rho_lo": -0.0017127616687361983,
+   "d_rho_hi": 0.0025056885210103857
+  },
+  {
+   "run": "GBM depth 1 (additive, no interactions)",
+   "family": "C",
+   "winner": 0.5217391304347826,
+   "podium_hits": 1.9130434782608696,
+   "exact": 0.03260869565217391,
+   "spearman": 0.6881259362653555,
+   "d_hits_delta": -0.07608695652173914,
+   "d_hits_lo": -0.16304347826086957,
+   "d_hits_hi": 0.010869565217391304,
+   "d_rho_delta": 0.0027048198896076903,
+   "d_rho_lo": -0.004567554669855067,
+   "d_rho_hi": 0.009831703216950705
+  },
+  {
+   "run": "GBM depth 3",
+   "family": "C",
+   "winner": 0.4673913043478261,
+   "podium_hits": 1.7717391304347827,
+   "exact": 0.021739130434782608,
+   "spearman": 0.6645101023561858,
+   "d_hits_delta": -0.21739130434782608,
+   "d_hits_lo": -0.34782608695652173,
+   "d_hits_hi": -0.08695652173913043,
+   "d_rho_delta": -0.02091101401956196,
+   "d_rho_lo": -0.0323268322644541,
+   "d_rho_hi": -0.009667627096052962
+  },
+  {
+   "run": "GBM depth 6",
+   "family": "C",
+   "winner": 0.4673913043478261,
+   "podium_hits": 1.7391304347826086,
+   "exact": 0.021739130434782608,
+   "spearman": 0.6467168125530643,
+   "d_hits_delta": -0.25,
+   "d_hits_lo": -0.3804347826086957,
+   "d_hits_hi": -0.11956521739130435,
+   "d_rho_delta": -0.03870430382268333,
+   "d_rho_lo": -0.05438402149819448,
+   "d_rho_hi": -0.02323662712819643
+  },
+  {
+   "run": "GBM depth 1, all hindsight",
+   "family": "C",
+   "winner": 0.6086956521739131,
+   "podium_hits": 2.260869565217391,
+   "exact": 0.16304347826086957,
+   "spearman": 0.8793412076000336,
+   "d_hits_delta": 0.2717391304347826,
+   "d_hits_lo": 0.14130434782608695,
+   "d_hits_hi": 0.40217391304347827,
+   "d_rho_delta": 0.193920091224286,
+   "d_rho_lo": 0.16086668727209497,
+   "d_rho_hi": 0.2281772865775111
+  },
+  {
+   "run": "GBM depth 6, all hindsight",
+   "family": "C",
+   "winner": 0.6195652173913043,
+   "podium_hits": 2.25,
+   "exact": 0.11956521739130435,
+   "spearman": 0.9052121733272862,
+   "d_hits_delta": 0.2608695652173913,
+   "d_hits_lo": 0.13043478260869565,
+   "d_hits_hi": 0.391304347826087,
+   "d_rho_delta": 0.21979105695153853,
+   "d_rho_lo": 0.1866995062195789,
+   "d_rho_hi": 0.25382262689719665
+  }
+ ],
+ "structure": {
+  "races": 92,
+  "podium_from_grid_top3": 0.6666666666666666,
+  "podium_from_grid_top6": 0.9094202898550725,
+  "winner_from_pole": 0.6086956521739131
+ },
+ "miss_causes": {
+  "started top 3, beaten on pace/strategy": 33,
+  "started P4+, model overrated race pace": 27,
+  "retired": 24,
+  "lost 3+ places on lap 1": 9
+ },
+ "misses": [
+  {
+   "race": 202301,
+   "driver": "LEC",
+   "grid": 3.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202302,
+   "driver": "SAI",
+   "grid": 4.0,
+   "finish": 6.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202303,
+   "driver": "RUS",
+   "grid": 2.0,
+   "finish": 18.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202304,
+   "driver": "ALO",
+   "grid": 6.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202306,
+   "driver": "HAM",
+   "grid": 5.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202307,
+   "driver": "SAI",
+   "grid": 2.0,
+   "finish": 5.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202309,
+   "driver": "SAI",
+   "grid": 3.0,
+   "finish": 6.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202310,
+   "driver": "LEC",
+   "grid": 4.0,
+   "finish": 9.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202310,
+   "driver": "SAI",
+   "grid": 5.0,
+   "finish": 10.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202311,
+   "driver": "HAM",
+   "grid": 1.0,
+   "finish": 4.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202311,
+   "driver": "LEC",
+   "grid": 6.0,
+   "finish": 7.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202312,
+   "driver": "HAM",
+   "grid": 3.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202313,
+   "driver": "PER",
+   "grid": 7.0,
+   "finish": 4.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202313,
+   "driver": "NOR",
+   "grid": 2.0,
+   "finish": 7.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202315,
+   "driver": "RUS",
+   "grid": 2.0,
+   "finish": 16.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202315,
+   "driver": "VER",
+   "grid": 11.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202316,
+   "driver": "PER",
+   "grid": 5.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202317,
+   "driver": "HAM",
+   "grid": 3.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202317,
+   "driver": "LEC",
+   "grid": 5.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202318,
+   "driver": "LEC",
+   "grid": 1.0,
+   "finish": 20.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202319,
+   "driver": "SAI",
+   "grid": 2.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202320,
+   "driver": "LEC",
+   "grid": 2.0,
+   "finish": 20.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202321,
+   "driver": "RUS",
+   "grid": 3.0,
+   "finish": 8.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202322,
+   "driver": "NOR",
+   "grid": 5.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202401,
+   "driver": "LEC",
+   "grid": 2.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202401,
+   "driver": "RUS",
+   "grid": 3.0,
+   "finish": 5.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202403,
+   "driver": "VER",
+   "grid": 1.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202403,
+   "driver": "PER",
+   "grid": 6.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202405,
+   "driver": "LEC",
+   "grid": 6.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202406,
+   "driver": "PER",
+   "grid": 4.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202407,
+   "driver": "SAI",
+   "grid": 4.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202408,
+   "driver": "NOR",
+   "grid": 4.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202411,
+   "driver": "VER",
+   "grid": 1.0,
+   "finish": 5.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202411,
+   "driver": "NOR",
+   "grid": 2.0,
+   "finish": 20.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202412,
+   "driver": "RUS",
+   "grid": 1.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202414,
+   "driver": "NOR",
+   "grid": 4.0,
+   "finish": 5.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202415,
+   "driver": "PIA",
+   "grid": 3.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202417,
+   "driver": "SAI",
+   "grid": 3.0,
+   "finish": 18.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202419,
+   "driver": "NOR",
+   "grid": 1.0,
+   "finish": 4.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202419,
+   "driver": "PIA",
+   "grid": 5.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202420,
+   "driver": "VER",
+   "grid": 2.0,
+   "finish": 6.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202421,
+   "driver": "NOR",
+   "grid": 1.0,
+   "finish": 6.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202421,
+   "driver": "RUS",
+   "grid": 2.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202421,
+   "driver": "LEC",
+   "grid": 6.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202422,
+   "driver": "LEC",
+   "grid": 4.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202423,
+   "driver": "RUS",
+   "grid": 1.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202423,
+   "driver": "NOR",
+   "grid": 3.0,
+   "finish": 10.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202424,
+   "driver": "PIA",
+   "grid": 2.0,
+   "finish": 10.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202501,
+   "driver": "PIA",
+   "grid": 2.0,
+   "finish": 9.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202502,
+   "driver": "VER",
+   "grid": 4.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202505,
+   "driver": "RUS",
+   "grid": 3.0,
+   "finish": 5.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202506,
+   "driver": "VER",
+   "grid": 1.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202509,
+   "driver": "VER",
+   "grid": 3.0,
+   "finish": 10.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202510,
+   "driver": "PIA",
+   "grid": 3.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202510,
+   "driver": "NOR",
+   "grid": 7.0,
+   "finish": 18.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202512,
+   "driver": "HAM",
+   "grid": 5.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202514,
+   "driver": "LEC",
+   "grid": 1.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202515,
+   "driver": "NOR",
+   "grid": 2.0,
+   "finish": 18.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202515,
+   "driver": "RUS",
+   "grid": 5.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202517,
+   "driver": "NOR",
+   "grid": 7.0,
+   "finish": 7.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202517,
+   "driver": "PIA",
+   "grid": 9.0,
+   "finish": 20.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202518,
+   "driver": "PIA",
+   "grid": 3.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202519,
+   "driver": "RUS",
+   "grid": 4.0,
+   "finish": 6.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202520,
+   "driver": "RUS",
+   "grid": 4.0,
+   "finish": 7.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202521,
+   "driver": "LEC",
+   "grid": 3.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202522,
+   "driver": "NOR",
+   "grid": 1.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202523,
+   "driver": "NOR",
+   "grid": 2.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202524,
+   "driver": "RUS",
+   "grid": 4.0,
+   "finish": 5.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202601,
+   "driver": "HAD",
+   "grid": 3.0,
+   "finish": 20.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202603,
+   "driver": "RUS",
+   "grid": 2.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202604,
+   "driver": "LEC",
+   "grid": 3.0,
+   "finish": 8.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202604,
+   "driver": "RUS",
+   "grid": 5.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202605,
+   "driver": "RUS",
+   "grid": 1.0,
+   "finish": 19.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202606,
+   "driver": "LEC",
+   "grid": 4.0,
+   "finish": 17.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202607,
+   "driver": "ANT",
+   "grid": 3.0,
+   "finish": 16.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202608,
+   "driver": "HAM",
+   "grid": 3.0,
+   "finish": 5.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202608,
+   "driver": "LEC",
+   "grid": 2.0,
+   "finish": 8.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202609,
+   "driver": "ANT",
+   "grid": 1.0,
+   "finish": 15.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202610,
+   "driver": "RUS",
+   "grid": 3.0,
+   "finish": 22.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202611,
+   "driver": "LEC",
+   "grid": 2.0,
+   "finish": 4.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202611,
+   "driver": "PIA",
+   "grid": 3.0,
+   "finish": 20.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202612,
+   "driver": "HAM",
+   "grid": 5.0,
+   "finish": 4.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202613,
+   "driver": "LEC",
+   "grid": 3.0,
+   "finish": 22.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202613,
+   "driver": "HAM",
+   "grid": 4.0,
+   "finish": 6.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202614,
+   "driver": "HAM",
+   "grid": 4.0,
+   "finish": 22.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202615,
+   "driver": "PIA",
+   "grid": 3.0,
+   "finish": 13.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202615,
+   "driver": "LEC",
+   "grid": 2.0,
+   "finish": 4.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202616,
+   "driver": "RUS",
+   "grid": 7.0,
+   "finish": 20.0,
+   "cause": "retired"
+  },
+  {
+   "race": 202618,
+   "driver": "HAD",
+   "grid": 3.0,
+   "finish": 6.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202619,
+   "driver": "RUS",
+   "grid": 2.0,
+   "finish": 6.0,
+   "cause": "lost 3+ places on lap 1"
+  },
+  {
+   "race": 202620,
+   "driver": "ANT",
+   "grid": 2.0,
+   "finish": 5.0,
+   "cause": "started top 3, beaten on pace/strategy"
+  },
+  {
+   "race": 202621,
+   "driver": "HAD",
+   "grid": 4.0,
+   "finish": 15.0,
+   "cause": "started P4+, model overrated race pace"
+  },
+  {
+   "race": 202622,
+   "driver": "NOR",
+   "grid": 3.0,
+   "finish": 5.0,
+   "cause": "lost 3+ places on lap 1"
+  }
+ ]
+}
